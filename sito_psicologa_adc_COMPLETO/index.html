@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#58355E" />
+  <meta name="color-scheme" content="dark" />
+
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+
+  <title>Dott.ssa Alexandra Diana Ciontu | Psicologa clinica a Ostia e Fiumicino</title>
+  <meta name="description" content="Dott.ssa Alexandra Diana Ciontu, psicologa clinica e psicoterapeuta in formazione. Percorsi personalizzati, ascolto e tecniche mirate. Studi a Ostia e Fiumicino. Contatto diretto e appuntamenti." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dott.ssa Alexandra Diana Ciontu | Psicologa clinica" />
+  <meta property="og:description" content="Spazio sicuro, interventi personalizzati, orientamento strategico integrato. Studi a Ostia e Fiumicino." />
+  <meta property="og:locale" content="it_IT" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Meie+Script&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --viola:#58355E;
+      --viola-accent:#8A5C95;
+      --verde:#8FE3CF;          /* verde mint freddo */
+      --verde-accent:#63D5BD;   /* mint più deciso */
+      --bg:#201a2e;
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --line:rgba(255,255,255,.12);
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --shadow-soft:0 12px 28px rgba(0,0,0,.22);
+      --radius:20px;
+      --radius2:28px;
+      --max:1120px;
+      --gutter:22px;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(1100px 680px at 10% -10%, rgba(143,227,207,.78), transparent 62%),
+        radial-gradient(1000px 620px at 92% -5%, rgba(88,53,94,.60), transparent 60%),
+        radial-gradient(900px 700px at 55% 105%, rgba(99,213,189,.34), transparent 56%),
+        radial-gradient(780px 520px at 85% 85%, rgba(138,92,149,.26), transparent 62%),
+        linear-gradient(180deg, #342a50 0%, #261f3a 56%, #201a2e 100%);
+      min-height:100vh;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+    .skip{position:absolute;left:-9999px}
+    .skip:focus{left:12px;top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid var(--line);z-index:99999}
+
+    /* topbar */
+    .topbar{
+      position:sticky;top:0;z-index:999;
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      background:linear-gradient(180deg, rgba(7,5,10,.66), rgba(7,5,10,.42));
+      border-bottom:1px solid rgba(99,213,189,.26);
+    }
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .logo{width:56px;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+    nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    nav a{
+      font-size:13px;color:rgba(255,255,255,.78);
+      padding:8px 10px;border-radius:999px;border:1px solid transparent;
+      transition:transform .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease);
+    }
+    nav a:hover{background:rgba(255,255,255,.07);border-color:rgba(196,214,176,.20);transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:11px 14px;border-radius:999px;
+      border:1px solid rgba(99,213,189,.24);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      color:rgba(255,255,255,.92);font-size:13px;white-space:nowrap;
+      box-shadow:0 10px 22px rgba(0,0,0,.18);
+      transition:transform .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(196,214,176,.30);box-shadow:0 16px 32px rgba(0,0,0,.24)}
+    .btn.primary{
+      border-color:rgba(99,213,189,.62);
+      background:
+        radial-gradient(240px 140px at 18% 30%, rgba(196,214,176,.42), transparent 62%),
+        radial-gradient(260px 160px at 88% 80%, rgba(88,53,94,.32), transparent 64%),
+        linear-gradient(135deg, rgba(196,214,176,.22), rgba(88,53,94,.22));
+      box-shadow:0 14px 28px rgba(0,0,0,.22);
+    }
+    .hamburger{display:none}
+
+    /* hero */
+    header.hero{padding:58px 0 30px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(196,214,176,.20);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      color:rgba(255,255,255,.84);font-size:12px;box-shadow:0 10px 22px rgba(0,0,0,.18);
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:linear-gradient(135deg,var(--verde-accent),var(--viola-accent));box-shadow:0 0 0 4px rgba(99,213,189,.18)}
+    h1{
+      margin:14px 0 10px;
+      font-family:"Roboto Flex",ui-sans-serif,system-ui;
+      font-variation-settings:"wght" 560,"opsz" 60;
+      font-size:clamp(34px,4vw,56px);
+      letter-spacing:-.02em;line-height:1.06;
+      background:linear-gradient(90deg, rgba(255,255,255,.96), rgba(143,227,207,.92), rgba(138,92,149,.82), rgba(255,255,255,.92));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 18px 40px rgba(0,0,0,.28);
+    }
+    .subtitle{
+      margin:0;
+      font-family:"Meie Script",cursive;
+      font-size:clamp(18px,2.2vw,26px);
+      color:rgba(255,255,255,.86);
+      line-height:1.35;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .hero-card{
+      border-radius:var(--radius2);
+      border:1px solid rgba(196,214,176,.18);
+      background:
+        radial-gradient(520px 300px at 25% 15%, rgba(196,214,176,.24), transparent 62%),
+        radial-gradient(460px 320px at 85% 70%, rgba(88,53,94,.26), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .portrait{
+      border-radius:18px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      overflow:hidden;aspect-ratio:4/5;
+    }
+    .portrait img{width:100%;height:100%;object-fit:cover}
+    .mini-list{display:grid;gap:10px;margin-top:14px}
+    .mini{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+    .pill{width:38px;height:38px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(196,214,176,.12);display:flex;align-items:center;justify-content:center}
+    .mini b{display:block;font-size:13px;margin-bottom:2px}
+    .mini p{margin:0;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.4}
+
+    section{padding:64px 0;position:relative}
+    section::before{
+      content:"";position:absolute;left:0;right:0;top:0;height:1px;
+      background:linear-gradient(90deg, transparent, rgba(99,213,189,.34), rgba(88,53,94,.22), transparent);
+      opacity:.75;
+    }
+
+    .section-head{margin-bottom:18px}
+    .section-head h2{
+      margin:0 0 10px;
+      font-family:"Roboto Flex",ui-sans-serif,system-ui;
+      font-variation-settings:"wght" 640,"opsz" 52;
+      letter-spacing:-.015em;
+      font-size:clamp(22px,2.3vw,32px);
+      display:inline-block;
+    }
+    .section-head h2::after{
+      content:"";display:block;margin-top:10px;width:110px;height:5px;border-radius:999px;
+      background:linear-gradient(90deg, rgba(143,227,207,.96), rgba(138,92,149,.55), rgba(255,255,255,0));
+      box-shadow:0 12px 22px rgba(99,213,189,.18);
+    }
+    .section-head p{margin:0;color:var(--muted);line-height:1.6;max-width:72ch}
+
+    .section-shell{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:clamp(28px,4vw,60px);
+      align-items:start; /* allineamento colonne in alto */
+    }
+    .section-shell > *{align-self:start}
+
+    .card{
+      border-radius:var(--radius2);
+      border:1px solid rgba(196,214,176,.22);
+      background:
+        radial-gradient(560px 320px at 16% 18%, rgba(196,214,176,.20), transparent 62%),
+        radial-gradient(560px 340px at 88% 78%, rgba(88,53,94,.24), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+      padding:24px 26px; /* più respiro testo */
+    }
+    .card p{margin:0;line-height:1.78;color:rgba(255,255,255,.82)}
+    .prose{display:grid;gap:14px}
+
+    .side{align-self:start}
+    @media (min-width:921px){.side{position:sticky;top:92px}}
+
+    .badge,.icon,.c-ico,.t-dot{
+      border-color:rgba(196,214,176,.26)
+    }
+
+    .side-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+    .badge{
+      width:44px;height:44px;border-radius:16px;border:1px solid rgba(196,214,176,.22);
+      background:
+        radial-gradient(42px 42px at 35% 35%, rgba(196,214,176,.26), transparent 60%),
+        radial-gradient(52px 52px at 70% 70%, rgba(88,53,94,.22), transparent 62%),
+        rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 14px 26px rgba(0,0,0,.20);
+      flex:0 0 auto;
+    }
+    .icon-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .icon-card{
+      display:flex;gap:14px;align-items:flex-start;
+      padding:20px;border-radius:20px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.045);
+      transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease),box-shadow .22s var(--ease);
+    }
+    .icon-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.06);border-color:rgba(196,214,176,.22);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+    .icon{
+      width:44px;height:44px;border-radius:16px;border:1px solid rgba(196,214,176,.20);
+      background:
+        radial-gradient(44px 44px at 35% 35%, rgba(196,214,176,.20), transparent 60%),
+        radial-gradient(54px 54px at 75% 70%, rgba(88,53,94,.20), transparent 62%),
+        rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 12px 22px rgba(0,0,0,.18);
+      flex:0 0 auto;
+    }
+    .icon svg{width:20px;height:20px;stroke:rgba(255,255,255,.88)}
+    .icon-card h3{margin:0 0 6px;font-size:15px;letter-spacing:-.01em}
+    .icon-card p{margin:0;color:rgba(255,255,255,.72);line-height:1.55;font-size:12.8px}
+
+    .quote{
+      border-radius:var(--radius2);
+      border:1px solid rgba(196,214,176,.22);
+      background:
+        radial-gradient(520px 260px at 18% 18%, rgba(196,214,176,.18), transparent 62%),
+        radial-gradient(520px 280px at 90% 82%, rgba(88,53,94,.20), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+      box-shadow:var(--shadow-soft);
+      padding:16px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .quote::before{
+      content:"“";position:absolute;top:-22px;left:12px;
+      font-family:"Roboto Flex",ui-sans-serif,system-ui;
+      font-variation-settings:"wght" 700,"opsz" 60;
+      font-size:84px;color:rgba(196,214,176,.14);
+    }
+    .quote p{margin:0;color:rgba(255,255,255,.80);line-height:1.7}
+
+    /* aree */
+    .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+    /* timeline (journey) */
+    .timeline{display:grid;gap:14px;position:relative;padding-left:2px}
+    .timeline::before{
+      content:"";position:absolute;top:6px;bottom:6px;left:22px;width:4px;border-radius:999px;
+      background:linear-gradient(180deg, rgba(143,227,207,.78), rgba(255,255,255,.14), rgba(88,53,94,.88));
+      box-shadow:0 0 0 9px rgba(99,213,189,.14),0 16px 34px rgba(0,0,0,.25),0 0 34px rgba(99,213,189,.20);
+    }
+    .timeline::after{
+      content:"";position:absolute;left:22px;bottom:-2px;width:10px;height:10px;transform:translateX(-4px) rotate(45deg);
+      border-right:2px solid rgba(88,53,94,.55);border-bottom:2px solid rgba(88,53,94,.55);
+    }
+    .t-item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;position:relative}
+    .t-item::before{
+      content:"";position:absolute;left:-6px;right:0;top:50%;height:1px;transform:translateY(-50%);
+      background:linear-gradient(90deg, rgba(196,214,176,.26), transparent 72%);opacity:.70;
+    }
+    .t-dot{
+      width:44px;height:44px;border-radius:18px;border:1px solid rgba(196,214,176,.26);
+      background:
+        radial-gradient(42px 42px at 35% 35%, rgba(196,214,176,.28), transparent 60%),
+        radial-gradient(54px 54px at 75% 70%, rgba(88,53,94,.22), transparent 62%),
+        rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;
+      font-family:"Roboto Flex",ui-sans-serif,system-ui;
+      font-variation-settings:"wght" 640,"opsz" 36;
+      box-shadow:0 14px 26px rgba(0,0,0,.18);
+    }
+    .t-card{
+      border-radius:22px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.045);
+      padding:24px;
+      box-shadow:var(--shadow-soft);
+    }
+    .t-card h3{margin:0 0 8px;font-size:15.5px}
+    .t-card p{margin:0;color:rgba(255,255,255,.74);line-height:1.72}
+
+    /* studi */
+    .studio{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:14px;padding:18px}
+    .studio.card{padding:18px}
+    .studio-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(196,214,176,.22);background:rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.82)}
+    .studio-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .map{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.16)}
+    .map iframe{width:100%;height:320px;border:0;display:block;filter:saturate(1.05) contrast(1.02)}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .g-item{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.20);
+      border-radius:18px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.20);
+      cursor:pointer;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+      aspect-ratio:4/3;padding:0;
+    }
+    .g-item:hover{transform:translateY(-2px);border-color:rgba(196,214,176,.20);box-shadow:0 18px 34px rgba(0,0,0,.26)}
+    .g-item img{width:100%;height:100%;object-fit:cover}
+
+    .g-dots{display:flex;justify-content:center;gap:10px;margin-top:10px;opacity:0;transform:translateY(-6px);
+      transition:opacity .28s var(--ease),transform .28s var(--ease);pointer-events:none}
+    .studio-media:hover .g-dots{opacity:1;transform:translateY(0);pointer-events:auto}
+    .g-dot{width:9px;height:9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);box-shadow:0 10px 18px rgba(0,0,0,.20);cursor:pointer;padding:0}
+    .g-dot.is-on{background:rgba(143,227,207,.82);border-color:rgba(99,213,189,.92);box-shadow:0 0 0 4px rgba(196,214,176,.14),0 10px 18px rgba(0,0,0,.20)}
+    @media (max-width:920px){.g-dots{opacity:1;transform:none;pointer-events:auto}}
+
+    /* contatti */
+    .contact-shell{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}
+    .contact-panel{padding:18px}
+    .contact-hero{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+    .contact-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;border:1px solid rgba(196,214,176,.20);background:rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.80);margin-bottom:10px}
+    .contact-badge{
+      width:54px;height:54px;border-radius:20px;border:1px solid rgba(196,214,176,.22);
+      background:
+        radial-gradient(44px 44px at 35% 35%, rgba(196,214,176,.26), transparent 60%),
+        radial-gradient(54px 54px at 75% 70%, rgba(88,53,94,.22), transparent 62%),
+        rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 14px 26px rgba(0,0,0,.18);
+    }
+    .contact-badge svg{width:22px;height:22px;stroke:rgba(255,255,255,.86)}
+    .contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .c-action{
+      display:flex;gap:12px;align-items:center;
+      padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
+      min-height:72px;
+    }
+    .c-action:hover{transform:translateY(-1px);border-color:rgba(196,214,176,.26);background:rgba(255,255,255,.07)}
+    .c-action.is-note{cursor:default}
+    .c-action.is-note:hover{transform:none}
+    .c-ico{
+      width:44px;height:44px;border-radius:16px;border:1px solid rgba(196,214,176,.20);
+      background:
+        radial-gradient(44px 44px at 35% 35%, rgba(196,214,176,.20), transparent 60%),
+        radial-gradient(54px 54px at 75% 70%, rgba(88,53,94,.20), transparent 62%),
+        rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 12px 22px rgba(0,0,0,.18);
+    }
+    .c-ico svg{width:20px;height:20px;stroke:rgba(255,255,255,.88)}
+    .c-txt b{display:block;font-size:13px}
+    .c-txt small{display:block;color:rgba(255,255,255,.72);font-size:12.5px;margin-top:3px;line-height:1.35;word-break:break-word}
+    .contact-soft{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.10);display:grid;gap:10px}
+    .soft-row{display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.74);font-size:12.5px}
+    .soft-dot{width:8px;height:8px;border-radius:999px;background:linear-gradient(135deg,var(--verde-accent),var(--viola-accent));box-shadow:0 0 0 4px rgba(99,213,189,.16)}
+    .contact-form{padding:18px}
+    .contact-form label{display:block;font-size:12px;color:rgba(255,255,255,.76);margin:0 0 6px}
+    .contact-form input,.contact-form textarea{
+      width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);color:rgba(255,255,255,.90);padding:12px;outline:none;
+      transition:border-color .22s var(--ease),box-shadow .22s var(--ease);
+    }
+    .contact-form input:focus,.contact-form textarea:focus{border-color:rgba(99,213,189,.42);box-shadow:0 0 0 4px rgba(99,213,189,.14)}
+    .contact-form textarea{min-height:130px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+    .consent input{margin-top:3px}
+    .consent label{margin:0;font-size:12px;color:rgba(255,255,255,.72);line-height:1.45}
+
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.65);padding:18px;z-index:9999}
+    .lightbox.is-open{display:grid}
+    .lb-panel{
+      width:min(980px,96vw);
+      border-radius:26px;border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(520px 300px at 20% 15%, rgba(196,214,176,.14), transparent 62%),
+        radial-gradient(520px 320px at 85% 80%, rgba(88,53,94,.16), transparent 62%),
+        rgba(10,8,14,.88);
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+      overflow:hidden;position:relative;
+    }
+    .lb-top{display:flex;justify-content:flex-end;gap:10px;padding:12px}
+    .lb-btn{
+      width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);color:rgba(255,255,255,.90);
+      display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;
+      transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+    }
+    .lb-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(196,214,176,.20)}
+    .lb-media{padding:0 12px 12px}
+    .lb-media img{width:100%;height:min(72vh,640px);object-fit:contain;border-radius:18px;background:rgba(0,0,0,.22)}
+    .lb-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
+    .lb-nav .lb-btn{pointer-events:auto}
+
+    /* footer */
+    .foot{border-top:1px solid rgba(196,214,176,.14);padding:26px 0 34px;color:rgba(255,255,255,.66);background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.18))}
+    .foot a{color:rgba(255,255,255,.76)}
+    .foot a:hover{color:rgba(255,255,255,.92)}
+
+    /* drawer mobile */
+    .drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:2000}
+    .drawer.is-open{display:block}
+    .drawer-panel{
+      position:absolute;top:0;right:0;height:100%;width:min(420px,92vw);
+      padding:16px;border-left:1px solid rgba(196,214,176,.16);
+      background:
+        radial-gradient(520px 320px at 18% 14%, rgba(196,214,176,.14), transparent 62%),
+        radial-gradient(520px 320px at 88% 86%, rgba(88,53,94,.16), transparent 62%),
+        rgba(12,9,18,.94);
+      box-shadow:-26px 0 80px rgba(0,0,0,.45);
+      overflow:auto;
+    }
+    .drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .drawer-link{
+      display:block;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);color:rgba(255,255,255,.86);margin-top:10px;
+      transition:background .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease);
+    }
+    .drawer-link:hover{background:rgba(255,255,255,.06);border-color:rgba(196,214,176,.18);transform:translateY(-1px)}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .reveal.is-in{opacity:1;transform:translateY(0)}
+
+    @media (max-width:920px){
+      header.hero{padding-top:36px}
+      .hero-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .hamburger{display:inline-flex}
+      .areas{grid-template-columns:1fr}
+      .section-shell{grid-template-columns:1fr}
+      .studio{grid-template-columns:1fr}
+      .map iframe{height:260px}
+      .contact-shell{grid-template-columns:1fr}
+      .contact-actions{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{transition:none;opacity:1;transform:none}
+      .btn,.icon-card,.g-item,.c-action{transition:none}
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Person",
+      "name":"Dott.ssa Alexandra Diana Ciontu",
+      "jobTitle":"Psicologa clinica",
+      "areaServed":["Ostia","Fiumicino","Roma"]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <!-- drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">
+        <div class="brand" style="min-width:auto">
+          <img class="logo" src="assets/logo-adc.png" alt="Logo Alexandra Diana Ciontu" width="56" height="56" />
+          <div>
+            <b>Dott.ssa Alexandra Diana Ciontu</b>
+            <span style="color:var(--verde)">Psicologa clinica</span>
+          </div>
+        </div>
+        <button class="btn" type="button" id="closeDrawer" aria-label="Chiudi menu">✕</button>
+      </div>
+      <a href="#mi-presento" class="drawer-link">Mi presento</a>
+      <a href="#metodo" class="drawer-link">Metodo di lavoro</a>
+      <a href="#aree" class="drawer-link">Aree di intervento</a>
+      <a href="#percorso" class="drawer-link">Come funziona il percorso</a>
+      <a href="#spazio" class="drawer-link">Lo spazio terapeutico</a>
+      <a href="#contatti" class="drawer-link">Contatti</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn primary" href="#contatti">Prenota un contatto</a>
+        <a class="btn" href="#spazio">Dove ricevo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="#home" aria-label="Torna all'inizio">
+          <img class="logo" src="assets/logo-adc.png" alt="Logo Alexandra Diana Ciontu" width="56" height="56" />
+          <div>
+            <b>Dott.ssa Alexandra Diana Ciontu</b>
+            <span style="color:var(--verde)">Psicologa clinica</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigazione principale">
+          <a href="#mi-presento">Mi presento</a>
+          <a href="#metodo">Metodo</a>
+          <a href="#aree">Aree</a>
+          <a href="#percorso">Percorso</a>
+          <a href="#spazio">Studi</a>
+          <a href="#contatti">Contatti</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="tel:+393275569910" aria-label="Chiama">📞 Chiama</a>
+          <a class="btn primary" href="#contatti">Prenota un contatto</a>
+          <button class="btn hamburger" type="button" id="openDrawer" aria-label="Apri menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid" id="contenuto">
+        <div>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> Studio su appuntamento • Ostia e Fiumicino</div>
+          <h1>Dott.ssa Alexandra Diana Ciontu</h1>
+          <p class="subtitle">
+            Psicologa clinica specializzanda in psicoterapia strategica integrata.<br/>
+            “Se continui a fare ciò che hai sempre fatto, continuerai ad ottenere ciò che hai sempre ottenuto”
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contatti">Scrivimi per un primo contatto</a>
+            <a class="btn" href="#percorso">Come funziona</a>
+            <a class="btn" href="#spazio">Dove ricevo</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="portrait" aria-label="Foto della dottoressa">
+            <picture>
+              <source type="image/webp" srcset="assets/alexandra-portrait-4x5-600.webp 600w, assets/alexandra-portrait-4x5.webp 896w" sizes="(max-width: 920px) 86vw, 420px"/>
+              <img src="assets/alexandra-portrait-4x5.jpg" srcset="assets/alexandra-portrait-4x5-600.jpg 600w, assets/alexandra-portrait-4x5.jpg 896w" sizes="(max-width: 920px) 86vw, 420px" alt="Dott.ssa Alexandra Diana Ciontu" loading="eager" decoding="async"/>
+            </picture>
+          </div>
+
+          <div class="mini-list">
+            <div class="mini">
+              <div class="pill" aria-hidden="true">🧭</div>
+              <div>
+                <b>Percorsi mirati e personalizzati</b>
+                <p>Tecniche pratiche sul sintomo + lavoro sulle radici, per un cambiamento sostenibile.</p>
+              </div>
+            </div>
+            <div class="mini">
+              <div class="pill" aria-hidden="true">🤝</div>
+              <div>
+                <b>Relazione terapeutica al centro</b>
+                <p>Uno spazio autentico e non giudicante, per sentirsi visti e accompagnati passo dopo passo.</p>
+              </div>
+            </div>
+            <div class="mini">
+              <div class="pill" aria-hidden="true">📍</div>
+              <div>
+                <b>Studi accoglienti</b>
+                <p>Ricevo su appuntamento dal lunedì al venerdì, in contesti riservati e professionali.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mi presento -->
+  <section id="mi-presento">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Mi presento</h2>
+      </div>
+
+      <div class="section-shell">
+        <div class="prose">
+          <div class="card reveal">
+            <p>Sono la Dott.ssa Alexandra Diana Ciontu, psicologa clinica iscritta all’Albo A della regione Lazio con il n. 28863 e psicoterapeuta ad orientamento strategico integrato in formazione presso la scuola di specializzazione SCUPSIS di Roma.</p>
+          </div>
+          <div class="card reveal">
+            <p>Il mio modo di lavorare nasce da una formazione teorica e pratica in continua evoluzione, maturata in contesti diversi (scolastico, riabilitativo, domiciliare). Questo mi ha insegnato a leggere i bisogni delle persone in modo concreto e a scegliere strumenti mirati, adattandoli alla situazione ed agli obiettivi del percorso.</p>
+          </div>
+          <div class="quote reveal">
+            <p><b style="color:rgba(255,255,255,.92)">Credo che ogni sintomo, anche se doloroso, nasca per proteggerci.</b> Ma quando smette di esserci utile, può diventare un ostacolo: il mio compito è aiutare chi si rivolge a me a superarlo, riscoprendo risorse personali per affrontare la realtà in modo più autentico e flessibile.</p>
+          </div>
+        </div>
+
+        <aside class="card side reveal">
+          <div class="side-top">
+            <div class="badge" aria-hidden="true">✨</div>
+            <div>
+              <b>In breve</b>
+              <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.55;font-size:12.5px">Ascolto, chiarezza e strumenti concreti, con attenzione alla persona e al suo contesto.</p>
+            </div>
+          </div>
+
+          <div class="icon-grid">
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-4.35 7-10a4 4 0 0 0-7-2.6A4 4 0 0 0 5 11c0 5.65 7 10 7 10Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Obiettivo</h3>
+                <p>Ridurre la sofferenza, aumentare consapevolezza e flessibilità, valorizzando risorse personali.</p>
+              </div>
+            </div>
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20"/><path d="M2 12h20"/><path d="M4 4l16 16"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Metodo</h3>
+                <p>Personalizzazione: strumenti e tecniche vengono adattati a richiesta, obiettivi e storia.</p>
+              </div>
+            </div>
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l9 4.5v6c0 5-4 9-9 10-5-1-9-5-9-10v-6L12 3Z"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Stile</h3>
+                <p>Accoglienza, presenza e responsabilità: la relazione terapeutica guida il cambiamento.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodo -->
+  <section id="metodo">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Metodo di lavoro</h2>
+        <p>Un approccio che integra relazione, consapevolezza e strumenti mirati.</p>
+      </div>
+
+      <div class="section-shell">
+        <div class="prose">
+          <div class="card reveal">
+            <p>Offro uno spazio sicuro in cui potersi sentire accolti, riconosciuti e sostenuti. L'intervento è sempre personalizzato: si lavora sia sul sintomo, con tecniche pratiche e mirate, sia sulle sue radici più profonde, promuovendo un cambiamento che integri benessere psicologico, crescita personale e maggiore consapevolezza di sé.</p>
+          </div>
+          <div class="card reveal">
+            <p>Per me il sintomo nasce nella relazione e nella relazione può curarsi. Per questo considero la relazione terapeutica uno strumento clinico centrale: è dentro un legame sicuro, autentico e non giudicante che ciò che fa soffrire può emergere, essere compreso e trasformato.</p>
+          </div>
+        </div>
+
+        <aside class="card side reveal">
+          <div class="side-top">
+            <div class="badge" aria-hidden="true">🤝</div>
+            <div>
+              <b>Cosa puoi aspettarti</b>
+              <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.55;font-size:12.5px">Chiarezza, un ritmo sostenibile e obiettivi condivisi, senza giudizio.</p>
+            </div>
+          </div>
+
+          <div class="icon-grid">
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14c3 0 3-8 8-8s5 8 8 8"/><path d="M4 14c0 4 4 7 8 7s8-3 8-7"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Accoglienza</h3>
+                <p>Uno spazio sicuro per esplorare ciò che sta accadendo, con rispetto e ascolto.</p>
+              </div>
+            </div>
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20V4"/><path d="M7 9l5-5 5 5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Strumenti concreti</h3>
+                <p>Tecniche pratiche e mirate per lavorare sul sintomo e migliorare il quotidiano.</p>
+              </div>
+            </div>
+            <div class="icon-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h18"/><path d="M12 3v18"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Integrazione</h3>
+                <p>Benessere psicologico, crescita personale e maggiore consapevolezza di sé.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aree -->
+  <section id="aree">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Aree di intervento</h2>
+        <p>Ambiti in cui posso accompagnarti, con un percorso calibrato sulla tua situazione e sui tuoi obiettivi.</p>
+      </div>
+
+      <div class="areas">
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Z"/><path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Z"/><path d="M2 20c0-3 3-5 6-5"/><path d="M22 20c0-3-3-5-6-5"/></svg></div><div><h3>Difficoltà nelle relazioni</h3><p>Di coppia, familiari, amicali: quando i legami diventano faticosi o conflittuali.</p></div></div>
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4 7h16"/><path d="M6 12h12"/><path d="M8 17h8"/></svg></div><div><h3>Blocchi evolutivi e familiari</h3><p>Nelle fasi in cui il sistema fatica a riorganizzarsi e a trovare nuovi equilibri.</p></div></div>
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-4.35 7-10a4 4 0 0 0-7-2.6A4 4 0 0 0 5 11c0 5.65 7 10 7 10Z"/><path d="M8 11h8"/></svg></div><div><h3>Bisogni e confini</h3><p>Riconoscere i propri bisogni e costruire confini più chiari: dire sì, dire no, senza colpa.</p></div></div>
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a8 8 0 1 0-8-8"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></div><div><h3>Identità e autostima</h3><p>Definire direzione e valore personale.</p></div></div>
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M19 15l-7 7-7-7"/></svg></div><div><h3>Crisi e transizioni</h3><p>Scelte, separazioni, passaggi di vita: ritrovare direzione e stabilità.</p></div></div>
+        <div class="icon-card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 5h12"/><path d="M16 5v14"/><path d="M20 12h-4"/></svg></div><div><h3>Orientamento scolastico e professionale</h3><p>Scegliere con maggiore consapevolezza e ridurre confusione e pressione.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Percorso -->
+  <section id="percorso">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Come funziona il percorso</h2>
+        <p>Un viaggio chiaro, con tappe definite e flessibilità per adattarsi alla persona.</p>
+      </div>
+
+      <div class="section-shell">
+        <div class="timeline">
+          <div class="t-item reveal"><div class="t-dot">01</div><div class="t-card"><h3>Colloquio telefonico</h3><p>Il primo contatto telefonico è gratuito e non vincolante: inquadriamo la richiesta e definiamo insieme il passo successivo.</p></div></div>
+          <div class="t-item reveal"><div class="t-dot">02</div><div class="t-card"><h3>Incontro iniziale</h3><p>Esploriamo la situazione e concordiamo obiettivi, setting e modalità del percorso.</p></div></div>
+          <div class="t-item reveal"><div class="t-dot">03</div><div class="t-card"><h3>Percorso personalizzato</h3><p>Strumenti e tecniche vengono calibrati e ricalibrati in modo flessibile, tenendo conto della storia e dell’unicità della persona.</p></div></div>
+          <div class="t-item reveal"><div class="t-dot">04</div><div class="t-card"><h3>Monitoraggio</h3><p>Verifica continua dei progressi e adattamento ai bisogni che emergono lungo la strada.</p></div></div>
+        </div>
+
+        <aside class="card side reveal">
+          <div class="side-top">
+            <div class="badge" aria-hidden="true">🧭</div>
+            <div>
+              <b>Un passo alla volta</b>
+              <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.55;font-size:12.5px">Obiettivi condivisi, strumenti calibrati e un ritmo sostenibile.</p>
+            </div>
+          </div>
+          <div class="quote" style="margin-top:12px">
+            <p><b style="color:rgba(255,255,255,.92)">Ritmo sostenibile</b>: progressi piccoli ma solidi, costruiti insieme.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <a class="btn primary" href="#contatti">Prenota un primo contatto</a>
+            <a class="btn" href="tel:+393275569910">📞 Chiama</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spazio terapeutico -->
+  <section id="spazio">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Lo spazio terapeutico</h2>
+        <p>Ricevo su appuntamento dal lunedì al venerdì in ambienti accoglienti e riservati.</p>
+      </div>
+
+      <div class="card reveal">
+        <p>Ricevo su appuntamento in diversi spazi terapeutici, anche all’interno di contesti multidisciplinari in collaborazione con altre figure specialistiche. Ambienti accoglienti e riservati pensati per garantire un setting sicuro e professionale.</p>
+      </div>
+
+      <div class="studio card reveal">
+        <div class="studio-media">
+          <div class="gallery" aria-label="Galleria Ostia (Via Diego Simonetti 29)">
+            <button class="g-item" type="button" data-webp="assets/ostia-simonetti-1.webp" data-jpg="assets/ostia-simonetti-1.jpg" aria-label="Apri foto 1 - Studio Ostia">
+              <picture><source srcset="assets/ostia-simonetti-1.webp" type="image/webp"/><img src="assets/ostia-simonetti-1.jpg" alt="Studio Via Diego Simonetti 29, Ostia" loading="lazy" decoding="async"/></picture>
+            </button>
+            <button class="g-item" type="button" data-webp="assets/ostia-simonetti-2.webp" data-jpg="assets/ostia-simonetti-2.jpg" aria-label="Apri foto 2 - Studio Ostia">
+              <picture><source srcset="assets/ostia-simonetti-2.webp" type="image/webp"/><img src="assets/ostia-simonetti-2.jpg" alt="Studio Via Diego Simonetti 29, Ostia" loading="lazy" decoding="async"/></picture>
+            </button>
+          </div>
+          <div class="g-dots" aria-hidden="true">
+            <button class="g-dot is-on" type="button" aria-label="Foto 1"></button>
+            <button class="g-dot" type="button" aria-label="Foto 2"></button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:16px">Studio professionale – Ostia</h3>
+          <span class="studio-pill">Via Diego Simonetti 29</span>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,.74);line-height:1.6">Via Diego Simonetti 29, 00122, Ostia</p>
+          <div class="studio-links">
+            <a class="btn" href="https://www.google.com/maps?q=Via+Diego+Simonetti+29,+00122+Ostia" target="_blank" rel="noopener">📍 Apri su Google Maps</a>
+            <a class="btn" href="#contatti">✉️ Contattami</a>
+          </div>
+          <div class="map" aria-label="Mappa studio Ostia">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2977.259468275381!2d12.285652111230238!3d41.73649597414892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1325f0263a8a99b3%3A0x39e2ebfc3a636e10!2sVia%20Diego%20Simonetti%2C%2029%2C%2000122%20Lido%20di%20Ostia%20RM!5e0!3m2!1sit!2sit!4v1772294820810!5m2!1sit!2sit" allowfullscreen=""></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio card reveal">
+        <div class="studio-media">
+          <div class="gallery" aria-label="Galleria Fiumicino (Via del Canale 18)">
+            <button class="g-item" type="button" data-webp="assets/fiumicino-canale-1.webp" data-jpg="assets/fiumicino-canale-1.jpg" aria-label="Apri foto 1 - Fiumicino">
+              <picture><source srcset="assets/fiumicino-canale-1.webp" type="image/webp"/><img src="assets/fiumicino-canale-1.jpg" alt="Studio Via del Canale 18, Fiumicino" loading="lazy" decoding="async"/></picture>
+            </button>
+            <button class="g-item" type="button" data-webp="assets/fiumicino-canale-2.webp" data-jpg="assets/fiumicino-canale-2.jpg" aria-label="Apri foto 2 - Fiumicino">
+              <picture><source srcset="assets/fiumicino-canale-2.webp" type="image/webp"/><img src="assets/fiumicino-canale-2.jpg" alt="Studio Via del Canale 18, Fiumicino" loading="lazy" decoding="async"/></picture>
+            </button>
+          </div>
+          <div class="g-dots" aria-hidden="true">
+            <button class="g-dot is-on" type="button" aria-label="Foto 1"></button>
+            <button class="g-dot" type="button" aria-label="Foto 2"></button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:16px">Associazione “L’Albero della Vita” – Fiumicino</h3>
+          <span class="studio-pill">Via del Canale 18</span>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,.74);line-height:1.6">Via del Canale 18, 00054, Fiumicino</p>
+          <div class="studio-links">
+            <a class="btn" href="https://www.google.com/maps?q=Via+del+Canale+18,+00054+Fiumicino" target="_blank" rel="noopener">📍 Apri su Google Maps</a>
+            <a class="btn" href="#contatti">✉️ Contattami</a>
+          </div>
+          <div class="map" aria-label="Mappa Fiumicino">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2975.5939258191793!2d12.2234277760792!3d41.772412171253535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1325faf17d072637%3A0x5cd07ddf2dba038b!2sVia%20del%20Canale%2C%2018%2C%2000054%20Fiumicino%20RM!5e0!3m2!1sit!2sit!4v1772294771293!5m2!1sit!2sit" allowfullscreen=""></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio card reveal">
+        <div class="studio-media">
+          <div class="gallery" aria-label="Galleria Ostia (Viale Ammiraglio del Bono 63)">
+            <button class="g-item" type="button" data-webp="assets/ostia-bono-1.webp" data-jpg="assets/ostia-bono-1.jpg" aria-label="Apri foto 1 - Ostia (Prinea)">
+              <picture><source srcset="assets/ostia-bono-1.webp" type="image/webp"/><img src="assets/ostia-bono-1.jpg" alt="Studio Viale Ammiraglio del Bono 63, Ostia" loading="lazy" decoding="async"/></picture>
+            </button>
+            <button class="g-item" type="button" data-webp="assets/ostia-bono-2.webp" data-jpg="assets/ostia-bono-2.jpg" aria-label="Apri foto 2 - Ostia (Prinea)">
+              <picture><source srcset="assets/ostia-bono-2.webp" type="image/webp"/><img src="assets/ostia-bono-2.jpg" alt="Studio Viale Ammiraglio del Bono 63, Ostia" loading="lazy" decoding="async"/></picture>
+            </button>
+          </div>
+          <div class="g-dots" aria-hidden="true">
+            <button class="g-dot is-on" type="button" aria-label="Foto 1"></button>
+            <button class="g-dot" type="button" aria-label="Foto 2"></button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:16px">Associazione “Prinea” – Ostia</h3>
+          <span class="studio-pill">V.le Amm. del Bono 63</span>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,.74);line-height:1.6">Viale Ammiraglio del Bono 63, 00122, Ostia</p>
+          <div class="studio-links">
+            <a class="btn" href="https://www.google.com/maps?q=Viale+Ammiraglio+del+Bono+63,+00122+Ostia" target="_blank" rel="noopener">📍 Apri su Google Maps</a>
+            <a class="btn" href="#contatti">✉️ Contattami</a>
+          </div>
+          <div class="map" aria-label="Mappa Ostia (Prinea)">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d744.2994667580843!2d12.28042678034182!3d41.73782480895769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1325f0212dabfa71%3A0xfae5c1c6fb204d7e!2sViale%20Ammiraglio%20del%20Bono%2C%2063%2C%2000122%20Lido%20di%20Ostia%20RM!5e0!3m2!1sit!2sit!4v1772294800897!5m2!1sit!2sit" allowfullscreen=""></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- contatti -->
+  <section id="contatti">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Contatti</h2>
+        <p>Puoi chiamare, inviare una mail oppure lasciare un messaggio tramite il form.</p>
+      </div>
+
+      <div class="contact-shell">
+        <div class="card contact-panel reveal">
+          <div class="contact-hero">
+            <div>
+              <div class="contact-kicker">Risposta rapida • Primo contatto</div>
+              <h3 style="margin:0 0 8px;font-size:18px;letter-spacing:-.01em">Parliamone con semplicità</h3>
+              <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.55">Puoi scegliere il canale più comodo: chiamata, WhatsApp o email. In alternativa, lascia un messaggio nel form.</p>
+            </div>
+            <div class="contact-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a class="c-action" href="tel:+393275569910">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.06a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <span class="c-txt"><b>Chiama</b><small>+39 327 556 9910</small></span>
+            </a>
+
+            <a class="c-action" href="https://wa.me/393275569910" target="_blank" rel="noopener">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M7.5 8.8c.2-.6.6-.8 1.2-.6.5.2 1 .6 1.2 1.1.2.5-.1.9-.4 1.2l-.3.3c.7 1.3 1.8 2.4 3.1 3.1l.3-.3c.3-.3.7-.6 1.2-.4.5.2.9.7 1.1 1.2.2.6 0 1-.6 1.2-.6.2-1.2.3-1.8.1-2.2-.7-4.5-3-5.2-5.2-.2-.6-.1-1.2.1-1.8Z"/></svg></span>
+              <span class="c-txt"><b>WhatsApp</b><small>Invia un messaggio</small></span>
+            </a>
+
+            <a class="c-action" href="mailto:alexandra.ciontu.psi@gmail.com">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></span>
+              <span class="c-txt"><b>Email</b><small>alexandra.ciontu.psi@gmail.com</small></span>
+            </a>
+
+            <div class="c-action is-note" role="note">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M4 6h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/></svg></span>
+              <span class="c-txt"><b>Appuntamenti</b><small>Lun–Ven • Ostia / Fiumicino • su appuntamento</small></span>
+            </div>
+          </div>
+
+          <div class="contact-soft">
+            <div class="soft-row"><span class="soft-dot" aria-hidden="true"></span><span>Primo contatto telefonico gratuito e non vincolante</span></div>
+            <div class="soft-row"><span class="soft-dot" aria-hidden="true"></span><span>Riservatezza e setting professionale</span></div>
+          </div>
+        </div>
+
+        <div class="card reveal contact-form">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div><label for="name">Nome e cognome</label><input id="name" name="name" autocomplete="name" required placeholder="Es. Mario Rossi"/></div>
+              <div><label for="phone">Telefono</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Es. +39 3xx xxx xxxx"/></div>
+            </div>
+            <div class="form-row">
+              <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="Es. nome@email.it"/></div>
+              <div><label for="reason">Motivo (facoltativo)</label><input id="reason" name="reason" placeholder="Es. Informazioni / appuntamento"/></div>
+            </div>
+            <div><label for="message">Messaggio</label><textarea id="message" name="message" required placeholder="Scrivi qui cosa ti serve: cercherò di risponderti con cura e chiarezza."></textarea></div>
+            <div class="consent">
+              <input id="consent" name="consent" type="checkbox" required />
+              <label for="consent">Dichiaro di aver letto l’informativa privacy e acconsento al trattamento dei dati per essere ricontattato/a.</label>
+            </div>
+            <button class="btn primary" type="submit">Invia richiesta</button>
+            <p id="formNote" style="margin:10px 0 0;color:rgba(255,255,255,.70);font-size:12px;line-height:1.45"></p>
+            <p style="margin:10px 0 0;color:rgba(255,255,255,.55);font-size:11.5px;line-height:1.45">
+              Nota: invio via email dal browser (mailto). Per un invio professionale tracciabile, collega il form a un servizio come Formspree/Netlify Forms.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-panel" role="dialog" aria-modal="true" aria-label="Galleria foto studio">
+      <div class="lb-top">
+        <button class="lb-btn" type="button" id="lbClose" aria-label="Chiudi">✕</button>
+        <a class="lb-btn" id="lbOpen" href="#" target="_blank" rel="noopener" aria-label="Apri immagine in una nuova scheda">↗</a>
+      </div>
+      <div class="lb-nav">
+        <button class="lb-btn" type="button" id="lbPrev" aria-label="Foto precedente">‹</button>
+        <button class="lb-btn" type="button" id="lbNext" aria-label="Foto successiva">›</button>
+      </div>
+      <div class="lb-media"><img id="lbImg" src="" alt="Foto studio"/></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div><b style="color:rgba(255,255,255,.80)">Dott.ssa Alexandra Diana Ciontu</b><br/>Psicologa clinica • Iscrizione Albo A Lazio n. 28863</div>
+        <div><a href="privacy.html">Privacy Policy</a> · <a href="cookie.html">Cookie Policy</a></div>
+      </div>
+      <div style="height:10px"></div>
+      <div>© <span id="year"></span> • Tutti i diritti riservati.</div>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // drawer
+    const drawer = document.getElementById('drawer');
+    const openDrawer = document.getElementById('openDrawer');
+    const closeDrawer = document.getElementById('closeDrawer');
+    function setDrawer(open){
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    openDrawer?.addEventListener('click', () => setDrawer(true));
+    closeDrawer?.addEventListener('click', () => setDrawer(false));
+    drawer?.addEventListener('click', (e) => { if (e.target === drawer) setDrawer(false); });
+    document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+    // reveal
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries){ if (entry.isIntersecting) entry.target.classList.add('is-in'); }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbOpen = document.getElementById('lbOpen');
+    const galleryItems = Array.from(document.querySelectorAll('.g-item'));
+    let lbIndex = -1;
+    function canWebp(){
+      try{ const c=document.createElement('canvas'); return c.toDataURL('image/webp').startsWith('data:image/webp'); }
+      catch(e){ return false; }
+    }
+    function openLb(i){
+      lbIndex=i;
+      const el=galleryItems[lbIndex];
+      const src = (canWebp() ? el.getAttribute('data-webp') : el.getAttribute('data-jpg'));
+      lbImg.src = src; lbOpen.href = src;
+      lb.classList.add('is-open'); lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function closeLb(){
+      lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true');
+      lbImg.src=''; document.body.style.overflow='';
+    }
+    function prevLb(){ if(!galleryItems.length) return; openLb((lbIndex-1+galleryItems.length)%galleryItems.length); }
+    function nextLb(){ if(!galleryItems.length) return; openLb((lbIndex+1)%galleryItems.length); }
+    galleryItems.forEach((btn,i)=>btn.addEventListener('click',()=>openLb(i)));
+    lbClose?.addEventListener('click',closeLb);
+    lbPrev?.addEventListener('click',prevLb);
+    lbNext?.addEventListener('click',nextLb);
+    lb?.addEventListener('click',(e)=>{ if(e.target===lb) closeLb(); });
+    document.addEventListener('keydown',(e)=>{
+      if(!lb.classList.contains('is-open')) return;
+      if(e.key==='Escape') closeLb();
+      if(e.key==='ArrowLeft') prevLb();
+      if(e.key==='ArrowRight') nextLb();
+    });
+
+    // gallery dots
+    function initGalleryDots(){
+      const galleries = Array.from(document.querySelectorAll('.studio-media .gallery'));
+      galleries.forEach((g) => {
+        const dotsWrap = g.parentElement?.querySelector('.g-dots');
+        if (!dotsWrap) return;
+        const items = Array.from(g.querySelectorAll('.g-item'));
+        const dots = Array.from(dotsWrap.querySelectorAll('.g-dot'));
+        if (items.length !== dots.length) return;
+
+        const setActive = (idx) => dots.forEach((d,i)=>d.classList.toggle('is-on', i===idx));
+
+        dots.forEach((d,i)=>d.addEventListener('click',(e)=>{
+          e.preventDefault();
+          const target = items[i];
+          if(!target) return;
+          g.scrollTo({ left: target.offsetLeft - g.offsetLeft, behavior: 'smooth' });
+          setActive(i);
+        }));
+
+        const gio = new IntersectionObserver((entries)=>{
+          const best = entries.filter(en=>en.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+          if(!best) return;
+          const idx = items.indexOf(best.target);
+          if(idx>=0) setActive(idx);
+        }, { root:g, threshold:[0.55,0.7,0.85] });
+
+        items.forEach(it=>gio.observe(it));
+      });
+    }
+    initGalleryDots();
+
+    // form mailto
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()); }
+    form?.addEventListener('submit',(e)=>{
+      e.preventDefault(); note.textContent='';
+      const name=form.name.value.trim();
+      const phone=form.phone.value.trim();
+      const email=form.email.value.trim();
+      const reason=form.reason.value.trim();
+      const message=form.message.value.trim();
+      const consent=form.consent.checked;
+      if(!name){ note.textContent='Inserisci nome e cognome.'; return; }
+      if(!email || !isEmail(email)){ note.textContent='Inserisci un indirizzo email valido.'; return; }
+      if(!message){ note.textContent='Scrivi un messaggio.'; return; }
+      if(!consent){ note.textContent='Per procedere, è necessario accettare l’informativa privacy.'; return; }
+
+      const to='alexandra.ciontu.psi@gmail.com';
+      const subject=encodeURIComponent('Richiesta contatto dal sito');
+      const body=encodeURIComponent(`Nome: ${name}\nTelefono: ${phone||'-'}\nEmail: ${email}\nMotivo: ${reason||'-'}\n\nMessaggio:\n${message}`);
+      window.location.href=`mailto:${to}?subject=${subject}&body=${body}`;
+      note.textContent='Si aprirà il tuo client email per inviare la richiesta.';
+    });
+  </script>
+</body>
+</html>
